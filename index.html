@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPACE JAM — Now Playing in Theaters | Jam Central</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-space: #0b0d17;
+      --bg-card: rgba(19, 23, 42, 0.84);
+      --border-glass: rgba(255, 255, 255, 0.18);
+      --neon-purple: #a855f7;
+      --neon-blue: #38bdf8;
+      --neon-orange: #ff6b00;
+      --neon-lime: #a3e635;
+      --text-main: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-muted: #cbd5e1;
+      --font-display: 'Bungee', cursive, sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-glow-purple: 0 0 28px rgba(168, 85, 247, 0.55);
+      --shadow-glow-orange: 0 0 28px rgba(255, 107, 0, 0.6);
+      --shadow-glow-blue: 0 0 28px rgba(56, 189, 248, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      scroll-behavior: smooth;
+      background-color: var(--bg-space);
+      color: var(--text-main);
+      font-family: var(--font-body);
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      color: var(--text-body);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 75%, rgba(255, 107, 0, 0.16), transparent 45%),
+        var(--bg-space);
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .css-twinkle-layer {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 28% 42%, rgba(56,189,248,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 44% 12%, rgba(163,230,53,0.8), transparent),
+        radial-gradient(2px 2px at 67% 33%, rgba(255,255,255,0.95), transparent),
+        radial-gradient(1.5px 1.5px at 81% 62%, rgba(168,85,247,0.85), transparent),
+        radial-gradient(2px 2px at 22% 76%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 56% 84%, rgba(56,189,248,0.85), transparent),
+        radial-gradient(2px 2px at 90% 20%, rgba(255,255,255,0.9), transparent);
+      background-size: 320px 320px;
+      animation: twinkleShimmer 5.5s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes twinkleShimmer {
+      0% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+      100% { opacity: 0.55; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--neon-lime);
+      outline-offset: 3px;
+    }
+
+    .glass {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--neon-lime);
+      margin-bottom: 0.75rem;
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.4);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.5vw, 3.1rem);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #fff 0%, var(--neon-blue) 45%, var(--neon-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0.8rem auto 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-3px) scale(1.02); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-orange), #ff3d77);
+      color: #fff;
+      box-shadow: var(--shadow-glow-orange);
+    }
+
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border: 2px solid var(--neon-blue);
+      box-shadow: var(--shadow-glow-blue);
+    }
+
+    .btn-secondary:hover {
+      background: var(--neon-blue);
+      color: #0b0d17;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 23, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .ball-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffad66, var(--neon-orange));
+      box-shadow: 0 0 14px var(--neon-orange);
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-body);
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover { color: var(--neon-lime); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background: rgba(168, 85, 247, 0.2);
+      border: 1.5px solid var(--neon-purple);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      box-shadow: var(--shadow-glow-purple);
+    }
+
+    .badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--neon-lime);
+      box-shadow: 0 0 10px var(--neon-lime);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.1rem, 11vw, 7.4rem);
+      line-height: 0.96;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #ffffff 0%, #38bdf8 40%, #ff6b00 72%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 0 rgba(168, 85, 247, 0.85));
+    }
+
+    .hero-year {
+      margin-top: 0.6rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      max-width: 660px;
+      margin: 1.2rem auto 2.2rem;
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+      line-height: 1.6;
+      color: var(--text-body);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .floater {
+      position: absolute;
+      pointer-events: none;
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .floater-1 { top: 12%; left: 5%; width: 76px; }
+    .floater-2 { bottom: 14%; right: 6%; width: 88px; animation-delay: -1.5s; }
+    .floater-3 { top: 22%; right: 12%; width: 44px; animation-delay: -0.8s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(12deg); }
+    }
+
+    @media (max-width: 768px) {
+      .floater-1, .floater-2 { width: 52px; opacity: 0.6; }
+      .floater-3 { display: none; }
+    }
+
+    /* Jam Central Orbit */
+    .orbit-stage {
+      position: relative;
+      width: min(560px, 100%);
+      height: 500px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(168, 85, 247, 0.45);
+      pointer-events: none;
+    }
+    .orbit-ring-1 { width: 340px; height: 340px; animation: spinSlow 28s linear infinite; }
+    .orbit-ring-2 { width: 460px; height: 460px; border-color: rgba(56, 189, 248, 0.25); animation: spinSlow 42s linear infinite reverse; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-core {
+      position: relative;
+      z-index: 2;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #ffad66 0%, var(--neon-orange) 52%, #9a3412 100%);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 50px rgba(255, 107, 0, 0.65);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .orbit-node {
+      position: absolute;
+      z-index: 3;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(19, 23, 42, 0.94);
+      border: 2.5px solid var(--node-color, var(--neon-blue));
+      box-shadow: 0 0 24px var(--node-glow, rgba(56, 189, 248, 0.4));
+    }
+
+    @keyframes floatPlanetTop {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-12px); }
+    }
+    @keyframes floatPlanetRight {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(calc(-50% - 10px)) translateX(-6px); }
+    }
+    @keyframes floatPlanetBottom {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+    @keyframes floatPlanetLeft {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(calc(-50% + 11px)) translateX(6px); }
+    }
+    @keyframes floatPlanetMobile {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .node-top    { top: 10px; left: 50%; --node-color: var(--neon-orange); --node-glow: rgba(255,107,0,0.45); animation: floatPlanetTop 4.8s ease-in-out infinite; }
+    .node-right  { right: 6px; top: 50%; --node-color: var(--neon-purple); --node-glow: rgba(168,85,247,0.5); animation: floatPlanetRight 5.6s ease-in-out infinite -1.2s; }
+    .node-bottom { bottom: 10px; left: 50%; --node-color: var(--neon-blue); --node-glow: rgba(56,189,248,0.5); animation: floatPlanetBottom 6.2s ease-in-out infinite -0.7s; }
+    .node-left   { left: 6px; top: 50%; --node-color: var(--neon-lime); --node-glow: rgba(163,230,53,0.45); animation: floatPlanetLeft 5.2s ease-in-out infinite -2.1s; }
+
+    .orbit-node .icon { font-size: 1.85rem; margin-bottom: 0.25rem; }
+    .orbit-node .label { font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; }
+    .orbit-node .sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    @media (max-width: 680px) {
+      .orbit-stage {
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+      .orbit-ring, .orbit-core { display: none; }
+      .orbit-node {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-lg);
+        padding: 1.25rem 0.75rem;
+        animation: floatPlanetMobile 4.5s ease-in-out infinite;
+      }
+    }
+
+    /* Squad Toggle & Cards */
+    .squad-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .squad-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(15, 19, 36, 0.95);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-pill);
+      padding: 6px;
+      width: min(420px, 100%);
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .toggle-btn.is-active {
+      background: linear-gradient(135deg, var(--neon-orange), #ff3d77);
+      color: #ffffff;
+      box-shadow: var(--shadow-glow-orange);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 1.4rem;
+      width: 100%;
+    }
+
+    .player-card {
+      perspective: 1200px;
+      height: 380px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .player-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .player-card.flipped .player-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-glass);
+      background: linear-gradient(160deg, rgba(24, 30, 56, 0.95), rgba(11, 13, 23, 0.98));
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--card-accent, var(--neon-orange));
+    }
+
+    .card-top-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--neon-orange));
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .jersey-num {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .portrait-frame {
+      width: 118px;
+      height: 118px;
+      margin: 0.4rem auto;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--card-accent, var(--neon-orange)), var(--neon-blue));
+      box-shadow: 0 0 24px rgba(255, 107, 0, 0.35);
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-frame svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    .player-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    .player-role {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 0.2rem;
+    }
+
+    .flip-btn {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--neon-blue);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .quote-text {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--card-accent, var(--neon-orange));
+      padding: 0.65rem 0.8rem;
+      border-radius: 0 10px 10px 0;
+      line-height: 1.4;
+    }
+
+    .stats-list { display: grid; gap: 0.6rem; }
+    .stat-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 0.22rem;
+      font-family: var(--font-heading);
+      color: #e2e8f0;
+    }
+
+    .stat-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--card-accent, var(--neon-orange)), var(--neon-lime));
+      transition: width 0.55s ease;
+    }
+
+    /* Lunar Tunes */
+    .music-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.2rem;
+      padding: 2.2rem;
+      align-items: center;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    @media (max-width: 820px) {
+      .music-card { grid-template-columns: 1fr; text-align: center; padding: 1.5rem; }
+    }
+
+    .disc-stage { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+
+    .vinyl-disc {
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: repeating-radial-gradient(circle, #0f172a 0 4px, #1e293b 4px 6px);
+      border: 4px solid rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 38px rgba(168, 85, 247, 0.35);
+      animation: spinDisc 4.2s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing { animation-play-state: running; }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-label {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffad66, var(--neon-orange));
+      display: grid;
+      place-items: center;
+      border: 3px solid #fff;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      color: #fff;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .eq-bars { display: flex; align-items: flex-end; gap: 5px; height: 26px; }
+    .eq-bars span {
+      width: 6px;
+      height: 6px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--neon-lime), var(--neon-blue));
+    }
+    .eq-bars.playing span { animation: eqBounce 0.8s infinite ease-in-out alternate; }
+    .eq-bars.playing span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars.playing span:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bars.playing span:nth-child(4) { animation-delay: 0.1s; }
+    .eq-bars.playing span:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes eqBounce {
+      0% { height: 6px; }
+      100% { height: 26px; }
+    }
+
+    .now-playing-title { font-family: var(--font-display); font-size: clamp(1.3rem, 2.8vw, 1.85rem); color: #fff; }
+    .now-playing-artist { color: var(--neon-blue); font-family: var(--font-heading); font-weight: 600; margin-top: 0.25rem; }
+
+    .progress-wrap { margin: 1.25rem 0; }
+    .progress-track { height: 9px; background: rgba(255, 255, 255, 0.14); border-radius: var(--radius-pill); overflow: hidden; cursor: pointer; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-orange)); transition: width 0.2s linear; }
+    .time-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.45rem; font-family: var(--font-heading); }
+
+    .player-controls { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.3rem; }
+    @media (max-width: 820px) { .player-controls { justify-content: center; } }
+
+    .ctrl-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .ctrl-btn.play-main {
+      width: 58px;
+      height: 58px;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, var(--neon-orange), #ff3d77);
+      border: none;
+      box-shadow: var(--shadow-glow-orange);
+    }
+
+    .tracklist { list-style: none; display: grid; gap: 0.5rem; text-align: left; }
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .track-item.active { background: rgba(168, 85, 247, 0.22); border-color: var(--neon-purple); }
+    .track-item .t-title { font-weight: 700; font-size: 0.94rem; color: #fff; }
+    .track-item .t-artist { font-size: 0.78rem; color: var(--text-muted); }
+    .track-item .t-dur { font-family: var(--font-heading); font-size: 0.82rem; color: var(--neon-lime); }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-orange), var(--neon-blue));
+      padding: 0.9rem 0;
+      transform: rotate(-1.2deg);
+      margin: 1.5rem -2vw 3rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: #fff;
+    }
+    .marquee-track span { padding-right: 3rem; white-space: nowrap; }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Extras: Quiz & Slam-o-Meter */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .extras-grid { grid-template-columns: 1fr; } }
+
+    .extra-card { padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .extra-card h3 { font-family: var(--font-display); font-size: 1.45rem; color: #fff; margin-bottom: 0.35rem; }
+    .extra-card p.desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+
+    .quiz-block {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-q {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+      color: #f8fafc;
+    }
+
+    .quiz-options { display: grid; gap: 0.5rem; }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--neon-lime);
+      background: rgba(163, 230, 53, 0.2);
+      color: #ecfccb;
+    }
+
+    .quiz-rank-banner {
+      margin-top: 0.75rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(168, 85, 247, 0.18);
+      border: 1.5px solid var(--neon-purple);
+      color: #fff;
+    }
+
+    .hype-box { text-align: center; }
+    .hype-number {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.5vw, 4.3rem);
+      background: linear-gradient(90deg, var(--neon-lime), var(--neon-blue), var(--neon-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin: 0.5rem 0;
+    }
+
+    .hype-meter-bar {
+      height: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin: 1rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hype-meter-fill {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-orange), var(--neon-lime));
+      transition: width 0.25s ease;
+    }
+
+    .hype-status {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--neon-lime);
+      min-height: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Modals & Footer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 15, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box { width: min(520px, 100%); padding: 2rem; position: relative; }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      cursor: pointer;
+    }
+    .ticket-showtimes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin: 1.2rem 0; }
+    .time-pill {
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .time-pill.selected { background: var(--neon-orange); border-color: #fff; }
+    .trailer-screen {
+      margin-top: 1rem;
+      border-radius: var(--radius-md);
+      padding: 2.2rem 1.4rem;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.35), rgba(11, 13, 23, 0.96));
+      border: 1.5px solid var(--neon-blue);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2.5rem 0 3.5rem;
+      text-align: center;
+      background: rgba(7, 9, 17, 0.8);
+    }
+    .footer-slogan { font-family: var(--font-display); font-size: 1.15rem; color: var(--neon-lime); margin-bottom: 0.6rem; }
+    .footer-note { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; }
+
+    /* Easter Egg */
+    .easter-toast {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-160%);
+      z-index: 200;
+      padding: 0.9rem 1.6rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-orange));
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+      border: 2px solid #fff;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 92vw;
+    }
+    .easter-toast.show { transform: translateX(-50%) translateY(0); }
+
+    .confetti-piece {
+      position: fixed;
+      top: -24px;
+      z-index: 150;
+      pointer-events: none;
+      animation: confettiFall var(--dur, 2.6s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(var(--rot, 540deg)); opacity: 0; }
+    }
+
+    .bouncing-ball-ee {
+      position: fixed;
+      top: -40px;
+      font-size: 2.2rem;
+      z-index: 155;
+      pointer-events: none;
+      animation: ballDropBounce var(--dur, 2.8s) ease-in forwards;
+    }
+    @keyframes ballDropBounce {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+      42%  { transform: translateY(82vh) translateX(calc(var(--drift, 60px) * 0.4)) rotate(220deg); }
+      62%  { transform: translateY(52vh) translateX(calc(var(--drift, 60px) * 0.65)) rotate(360deg); }
+      78%  { transform: translateY(84vh) translateX(calc(var(--drift, 60px) * 0.85)) rotate(480deg); }
+      100% { transform: translateY(105vh) translateX(var(--drift, 60px)) rotate(680deg); opacity: 0; }
+    }
+
+    .spark {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100;
+      animation: sparkFly 0.8s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      from { transform: translate(0, 0) scale(1); opacity: 1; }
+      to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="css-twinkle-layer" id="twinkleLayer" aria-hidden="true"></div>
+
+  <div class="easter-toast" id="easterToast" role="status" aria-live="polite">
+    BOOM SHAKA-LAKA! Secret Jam Activated!
+  </div>
+
+  <div class="wrapper">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="nav-brand">
+          <span class="ball-dot" id="easterBallIcon" title="Triple-click me for a surprise!"></span>
+          <span id="easterLogoText" title="Triple-click me!">JAM CENTRAL</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#jam-central">The Orbit</a></li>
+          <li><a href="#squad">The Squad</a></li>
+          <li><a href="#lunar-tunes">Lunar Tunes</a></li>
+          <li><a href="#behind-the-jam">Extras</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 1. HERO -->
+    <section id="top" class="hero">
+      <svg class="floater floater-1" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="#ff6b00" stroke="#fff" stroke-width="3"/>
+        <path d="M6 50 H94 M50 6 V94 M19 19 Q50 45 81 19 M19 81 Q50 55 81 81" fill="none" stroke="#1e1b4b" stroke-width="4"/>
+      </svg>
+
+      <svg class="floater floater-2" viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(-18 60 60)" fill="none" stroke="#38bdf8" stroke-width="6" opacity="0.85"/>
+        <circle cx="60" cy="60" r="30" fill="#a855f7"/>
+        <circle cx="48" cy="48" r="7" fill="#c084fc"/>
+      </svg>
+
+      <svg class="floater floater-3" viewBox="0 0 60 60" aria-hidden="true">
+        <polygon points="30,4 37,22 56,22 41,34 46,52 30,41 14,52 19,34 4,22 23,22" fill="#a3e635"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Now Playing in Theaters
+        </div>
+        <h1 class="hero-title">SPACE JAM</h1>
+        <div class="hero-year">Warner Bros. Pictures &bull; Cosmic Remaster</div>
+        <p class="hero-tagline">
+          Get ready to slam! Earth’s fate hangs in the balance on the ultimate cosmic court.
+          Suit up with Michael Jordan and the Looney Tunes to send the Monstars back to Moron Mountain.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" id="openTicketsBtn" type="button">🎟 Get Tickets</button>
+          <button class="btn btn-secondary" id="openTrailerBtn" type="button">▶ Watch Trailer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JAM CENTRAL ORBIT -->
+    <section id="jam-central">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Planetary Navigation</span>
+          <h2 class="section-title">Welcome to Jam Central</h2>
+          <p class="section-subtitle">
+            Inspired by the iconic 1996 orbital homepage—pick a planet below to warp straight to the action.
+          </p>
+        </div>
+
+        <div class="orbit-stage">
+          <div class="orbit-ring orbit-ring-1"></div>
+          <div class="orbit-ring orbit-ring-2"></div>
+          <div class="orbit-core"><span>JAM</span><span>CENTRAL</span></div>
+          <a href="#top" class="orbit-node node-top"><span class="icon">🏀</span><span class="label">The Game</span><span class="sub">Planet B-Ball</span></a>
+          <a href="#squad" class="orbit-node node-right"><span class="icon">⚡</span><span class="label">Meet the Squad</span><span class="sub">Lineup &amp; Stats</span></a>
+          <a href="#lunar-tunes" class="orbit-node node-bottom"><span class="icon">🎧</span><span class="label">Lunar Tunes</span><span class="sub">Soundtrack</span></a>
+          <a href="#behind-the-jam" class="orbit-node node-left"><span class="icon">🚀</span><span class="label">Behind the Jam</span><span class="sub">Quiz &amp; Hype</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEET THE SQUAD -->
+    <section id="squad">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Official Roster</span>
+          <h2 class="section-title">Tune Squad vs. Monstars</h2>
+          <p class="section-subtitle">
+            Toggle teams below and click any player card (or its Flip button) for scouting reports &amp; stats.
+          </p>
+        </div>
+
+        <div class="squad-toggle-wrap">
+          <div class="squad-toggle" role="tablist" aria-label="Team Toggle">
+            <button class="toggle-btn is-active" id="btnTuneSquad" type="button" role="tab" aria-selected="true">TUNE SQUAD</button>
+            <button class="toggle-btn" id="btnMonstars" type="button" role="tab" aria-selected="false">THE MONSTARS</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. LUNAR TUNES -->
+    <section id="lunar-tunes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Web Audio Retro-Synth Deck</span>
+          <h2 class="section-title">Lunar Tunes</h2>
+          <p class="section-subtitle">
+            Synthesized '90s court anthems generated live with the Web Audio API—zero external MP3s required.
+          </p>
+        </div>
+
+        <div class="glass music-card">
+          <div class="disc-stage">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-label">LUNAR<br />TUNES</div>
+            </div>
+            <div class="eq-bars" id="eqBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="player-info">
+            <div class="now-playing-title" id="npTitle">Space Jam</div>
+            <div class="now-playing-artist" id="npArtist">Quad City DJ's (Synth Remix)</div>
+
+            <div class="progress-wrap">
+              <div class="progress-track" id="progressTrack" title="Click to seek">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="time-row">
+                <span id="timeCurrent">0:00</span>
+                <span id="timeTotal">0:32</span>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <button class="ctrl-btn" id="prevBtn" type="button" aria-label="Previous Track">⏮</button>
+              <button class="ctrl-btn play-main" id="playPauseBtn" type="button" aria-label="Play or Pause">▶</button>
+              <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Next Track">⏭</button>
+            </div>
+
+            <ul class="tracklist" id="tracklist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MARQUEE + EXTRAS -->
+    <section id="behind-the-jam">
+      <div class="marquee-wrap" aria-label="Movie release announcements">
+        <div class="marquee-track">
+          <span>★ NOW PLAYING IN THEATERS EVERYWHERE ★</span>
+          <span>🏀 GET READY TO SLAM! ★</span>
+          <span>👽 MONSTARS INVADE EARTH — TUNE SQUAD ANSWERS THE CALL ★</span>
+          <span>🎵 FEATURING "SPACE JAM" &amp; "FLY LIKE AN EAGLE" ★</span>
+          <span>★ NOW PLAYING IN THEATERS EVERYWHERE ★</span>
+          <span>🏀 GET READY TO SLAM! ★</span>
+          <span>👽 MONSTARS INVADE EARTH — TUNE SQUAD ANSWERS THE CALL ★</span>
+          <span>🎵 FEATURING "SPACE JAM" &amp; "FLY LIKE AN EAGLE" ★</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Bonus Zone</span>
+          <h2 class="section-title">Behind the Jam</h2>
+          <p class="section-subtitle">
+            Take the 3-question draft quiz and pump up the Slam-o-Meter before tip-off!
+          </p>
+        </div>
+
+        <div class="extras-grid">
+          <div class="glass extra-card">
+            <div>
+              <h3>Are You Ready to Jam?</h3>
+              <p class="desc">Select an answer for all 3 questions to unlock your official Jam Rank.</p>
+              <div id="quizBody"></div>
+            </div>
+          </div>
+
+          <div class="glass extra-card hype-box">
+            <div>
+              <h3>Slam-o-Meter</h3>
+              <p class="desc">Tap to boost arena hype from 12 toward 100!</p>
+              <div class="hype-number" id="hypeCount">12</div>
+              <div class="hype-meter-bar">
+                <div class="hype-meter-fill" id="hypeFill"></div>
+              </div>
+              <div class="hype-status" id="hypeStatus">Warming up in the tunnel...</div>
+            </div>
+            <button class="btn btn-primary" id="hypeBtn" type="button">🔥 BOOST HYPE!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-slogan">PRESS F11 FOR MAX '90s NOSTALGIA</div>
+        <p class="footer-note">
+          Fan-made modern homage to the iconic 1996 Warner Bros. Jam Central website.
+        </p>
+        <a href="#jam-central" class="btn btn-secondary">↑ Back to Orbit</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div class="modal-backdrop" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+    <div class="glass modal-box">
+      <button class="modal-close" data-close="ticketModal" type="button" aria-label="Close">✕</button>
+      <h3 id="ticketModalTitle" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--neon-orange);">
+        Reserve Your Court-Side Seat
+      </h3>
+      <div class="ticket-showtimes" id="showtimesWrap">
+        <button class="time-pill selected" type="button">7:00 PM</button>
+        <button class="time-pill" type="button">8:30 PM (IMAX)</button>
+        <button class="time-pill" type="button">9:45 PM</button>
+        <button class="time-pill" type="button">11:15 PM</button>
+      </div>
+      <div id="ticketConfirmMsg" style="min-height: 1.5rem; color: var(--neon-lime); font-weight: 700; margin-bottom: 1rem;"></div>
+      <button class="btn btn-primary" id="confirmTicketBtn" type="button" style="width: 100%;">Confirm Mock Ticket</button>
+    </div>
+  </div>
+
+  <!-- Trailer Modal -->
+  <div class="modal-backdrop" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="trailerModalTitle">
+    <div class="glass modal-box">
+      <button class="modal-close" data-close="trailerModal" type="button" aria-label="Close">✕</button>
+      <h3 id="trailerModalTitle" style="font-family: var(--font-display); font-size: 1.4rem; color: var(--neon-blue);">
+        Official Theatrical Teaser
+      </h3>
+      <div class="trailer-screen">
+        <svg width="88" height="88" viewBox="0 0 100 100" style="margin: 0 auto 0.75rem; display: block;" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#ff6b00" stroke="#fff" stroke-width="4"/>
+          <polygon points="40,30 70,50 40,70" fill="#0b0d17"/>
+        </svg>
+        <div style="font-family: var(--font-display); font-size: 1.2rem; color: #fff;">
+          "C'MON AND SLAM, AND WELCOME TO THE JAM!"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Starfield + Parallax */
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.7 + 0.4,
+          speed: Math.random() * 0.35 + 0.08,
+          alpha: Math.random() * 0.7 + 0.3
+        }));
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 252, ${s.alpha})`;
+          ctx.fill();
+          s.y -= s.speed;
+          if (s.y < -4) {
+            s.y = canvas.height + 4;
+            s.x = Math.random() * canvas.width;
+          }
+        }
+        requestAnimationFrame(drawStars);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      drawStars();
+
+      const twinkleLayer = document.getElementById('twinkleLayer');
+      window.addEventListener('scroll', () => {
+        twinkleLayer.style.transform = `translateY(${-window.scrollY * 0.08}px)`;
+      }, { passive: true });
+
+      /* 2. 3-Click Basketball Easter Egg */
+      let eeClicks = 0;
+      let eeTimer = null;
+      const easterToast = document.getElementById('easterToast');
+
+      function triggerSecretJam() {
+        easterToast.classList.add('show');
+        setTimeout(() => easterToast.classList.remove('show'), 3400);
+        const colors = ['#a855f7', '#38bdf8', '#ff6b00', '#a3e635', '#facc15', '#ffffff'];
+
+        for (let i = 0; i < 40; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.style.width = `${8 + Math.random() * 8}px`;
+          piece.style.height = `${8 + Math.random() * 8}px`;
+          piece.style.borderRadius = i % 2 === 0 ? '3px' : '50%';
+          piece.style.background = colors[i % colors.length];
+          piece.style.left = `${Math.random() * 98}vw`;
+          piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 180}px`);
+          piece.style.setProperty('--rot', `${360 + Math.random() * 540}deg`);
+          piece.style.setProperty('--dur', `${2 + Math.random() * 1.2}s`);
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 3500);
+        }
+
+        for (let i = 0; i < 8; i++) {
+          const ball = document.createElement('span');
+          ball.className = 'bouncing-ball-ee';
+          ball.textContent = '🏀';
+          ball.style.left = `${8 + Math.random() * 84}vw`;
+          ball.style.setProperty('--drift', `${(Math.random() - 0.5) * 130}px`);
+          document.body.appendChild(ball);
+          setTimeout(() => ball.remove(), 3300);
+        }
+      }
+
+      function onEasterClick(e) {
+        e.preventDefault();
+        eeClicks += 1;
+        clearTimeout(eeTimer);
+        eeTimer = setTimeout(() => { eeClicks = 0; }, 1400);
+        if (eeClicks >= 3) {
+          eeClicks = 0;
+          triggerSecretJam();
+        }
+      }
+      document.getElementById('easterBallIcon').addEventListener('click', onEasterClick);
+      document.getElementById('easterLogoText').addEventListener('click', onEasterClick);
+
+      /* 3. Modals */
+      const ticketModal = document.getElementById('ticketModal');
+      const trailerModal = document.getElementById('trailerModal');
+      document.getElementById('openTicketsBtn').addEventListener('click', () => ticketModal.classList.add('open'));
+      document.getElementById('openTrailerBtn').addEventListener('click', () => trailerModal.classList.add('open'));
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open'));
+      });
+      document.querySelectorAll('.time-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.time-pill').forEach(p => p.classList.remove('selected'));
+          pill.classList.add('selected');
+        });
+      });
+      document.getElementById('confirmTicketBtn').addEventListener('click', () => {
+        const chosen = document.querySelector('.time-pill.selected')?.textContent || '8:30 PM';
+        document.getElementById('ticketConfirmMsg').textContent = `✓ Reserved 2 Court-Side Passes for ${chosen}!`;
+      });
+
+      /* 4. Inline SVG Portraits (Zero External Images) */
+      function renderPortraitSvg(key, accent) {
+        const map = {
+          bugs: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="38" cy="24" rx="7" ry="20" fill="#e2e8f0"/><ellipse cx="62" cy="24" rx="7" ry="20" fill="#e2e8f0"/><circle cx="50" cy="62" r="24" fill="#f1f5f9"/><circle cx="42" cy="57" r="4" fill="#0f172a"/><circle cx="58" cy="57" r="4" fill="#0f172a"/><path d="M46 72 h8 v7 h-8 z" fill="#fff" stroke="#0f172a" stroke-width="2"/></svg>`,
+          jordan: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="55" r="25" fill="#7c4a2d"/><path d="M26 46 Q50 24 74 46" fill="#0f172a"/><circle cx="41" cy="53" r="3.5" fill="#0f172a"/><circle cx="59" cy="53" r="3.5" fill="#0f172a"/><path d="M40 66 Q50 74 60 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+          lola: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="35" cy="26" rx="7" ry="18" transform="rotate(-12 35 26)" fill="#fde68a"/><ellipse cx="65" cy="26" rx="7" ry="18" transform="rotate(12 65 26)" fill="#fde68a"/><circle cx="50" cy="60" r="23" fill="#fef3c7"/><circle cx="42" cy="56" r="3.5" fill="#0f172a"/><circle cx="58" cy="56" r="3.5" fill="#0f172a"/><path d="M42 69 Q50 75 58 69" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/></svg>`,
+          daffy: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><polygon points="34,62 66,62 50,78" fill="#ff6b00"/><circle cx="43" cy="48" r="4" fill="#fff"/><circle cx="57" cy="48" r="4" fill="#fff"/></svg>`,
+          pound: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="26" width="56" height="54" rx="22" fill="#f97316"/><circle cx="39" cy="48" r="6" fill="#fef08a"/><circle cx="61" cy="48" r="6" fill="#fef08a"/><path d="M35 66 L65 66" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/></svg>`,
+          bang: `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,18 82,52 70,84 30,84 18,52" fill="#a3e635"/><circle cx="40" cy="52" r="5" fill="#0f172a"/><circle cx="60" cy="52" r="5" fill="#0f172a"/><path d="M38 69 Q50 60 62 69" fill="none" stroke="#0f172a" stroke-width="4"/></svg>`,
+          bupkus: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="30" fill="#a855f7"/><circle cx="38" cy="46" r="5" fill="#fff"/><circle cx="62" cy="46" r="5" fill="#fff"/><rect x="34" y="62" width="32" height="10" rx="5" fill="#0f172a"/></svg>`,
+          nawt: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="54" rx="26" ry="30" fill="#38bdf8"/><circle cx="41" cy="48" r="5" fill="#0f172a"/><circle cx="59" cy="48" r="5" fill="#0f172a"/><path d="M38 68 L62 68" stroke="#fff" stroke-width="4"/></svg>`,
+          blanko: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="24" width="52" height="56" rx="16" fill="#ec4899"/><circle cx="40" cy="49" r="5" fill="#fff"/><circle cx="60" cy="49" r="5" fill="#fff"/><path d="M36 65 Q50 75 64 65" fill="none" stroke="#fff" stroke-width="4"/></svg>`
+        };
+        return map[key] || `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="${accent}"/></svg>`;
+      }
+
+      /* 5. Tune Squad vs. Monstars Toggle & Cards */
+      const roster = {
+        tune: [
+          { id: 'bugs', name: 'Bugs Bunny', num: '1', role: 'Chaos Point Guard', accent: '#ff6b00', quote: '"Ain\'t I a stinker? Watch this no-look!"', stats: { 'Toon Physics': 99, 'Dunk Power': 84, 'Air Time': 91 } },
+          { id: 'jordan', name: 'Michael Jordan', num: '23', role: 'Team Captain', accent: '#38bdf8', quote: '"Just stretch the arm and finish at the rim."', stats: { 'Dunk Power': 99, 'Air Time': 99, 'Clutch IQ': 98 } },
+          { id: 'lola', name: 'Lola Bunny', num: '10', role: 'All-Star Forward', accent: '#a855f7', quote: '"Don\'t ever call me... doll."', stats: { 'Dunk Power': 95, 'Air Time': 94, 'Toon Physics': 90 } },
+          { id: 'daffy', name: 'Daffy Duck', num: '2', role: 'Wildcard Guard', accent: '#a3e635', quote: '"You\'re despicable! Pass the rock!"', stats: { 'Chaos Level': 99, 'Toon Physics': 94, 'Air Time': 74 } }
+        ],
+        monstars: [
+          { id: 'pound', name: 'Pound', num: '0', role: 'Monstar Leader', accent: '#f97316', quote: '"We came from Moron Mountain to crush the court!"', stats: { 'Dunk Power': 97, 'Chaos Level': 94, 'Air Time': 89 } },
+          { id: 'bang', name: 'Bang', num: '12', role: 'Green Enforcer', accent: '#a3e635', quote: '"Nothing personal, small fry."', stats: { 'Dunk Power': 93, 'Chaos Level': 89, 'Air Time': 86 } },
+          { id: 'bupkus', name: 'Bupkus', num: '7', role: 'Purple Powerhouse', accent: '#a855f7', quote: '"Outta my way, tiny toons!"', stats: { 'Dunk Power': 98, 'Chaos Level': 92, 'Air Time': 83 } },
+          { id: 'nawt', name: 'Nawt', num: '4', role: 'Sky Striker', accent: '#38bdf8', quote: '"No rim is safe from the galaxy."', stats: { 'Air Time': 94, 'Chaos Level': 91, 'Dunk Power': 88 } },
+          { id: 'blanko', name: 'Blanko', num: '9', role: 'Court Disruptor', accent: '#ec4899', quote: '"Watch the backboard tremble!"', stats: { 'Chaos Level': 96, 'Dunk Power': 90, 'Air Time': 85 } }
+        ]
+      };
+
+      const cardsGrid = document.getElementById('cardsGrid');
+      const btnTune = document.getElementById('btnTuneSquad');
+      const btnMonstars = document.getElementById('btnMonstars');
+
+      function renderSquad(team) {
+        const isTune = team === 'tune';
+        btnTune.classList.toggle('is-active', isTune);
+        btnMonstars.classList.toggle('is-active', !isTune);
+        btnTune.setAttribute('aria-selected', String(isTune));
+        btnMonstars.setAttribute('aria-selected', String(!isTune));
+
+        const players = roster[team] || roster.tune;
+        cardsGrid.innerHTML = players.map(p => `
+          <article class="player-card" style="--card-accent:${p.accent}" tabindex="0">
+            <div class="player-card-inner">
+              <div class="card-face card-front">
+                <div class="card-top-badge">
+                  <span>${isTune ? 'TUNE SQUAD' : 'MONSTARS'}</span>
+                  <span class="jersey-num">#${p.num}</span>
+                </div>
+                <div>
+                  <div class="portrait-frame">${renderPortraitSvg(p.id, p.accent)}</div>
+                  <h3 class="player-name">${p.name}</h3>
+                  <p class="player-role">${p.role}</p>
+                </div>
+                <button class="flip-btn" type="button">Flip for Scouting Report ↻</button>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-top-badge">
+                  <span>${p.name}</span>
+                  <span class="jersey-num">#${p.num}</span>
+                </div>
+                <div class="quote-text">${p.quote}</div>
+                <div class="stats-list">
+                  ${Object.entries(p.stats).map(([label, val]) => `
+                    <div class="stat-row">
+                      <label><span>${label}</span><span>${val}</span></label>
+                      <div class="stat-bar"><div class="stat-fill" style="width:${val}%"></div></div>
+                    </div>
+                  `).join('')}
+                </div>
+                <button class="flip-btn" type="button">Back to Card ↺</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        cardsGrid.querySelectorAll('.player-card').forEach(card => {
+          card.addEventListener('click', () => card.classList.toggle('flipped'));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              card.classList.toggle('flipped');
+            }
+          });
+        });
+      }
+
+      btnTune.addEventListener('click', () => renderSquad('tune'));
+      btnMonstars.addEventListener('click', () => renderSquad('monstars'));
+      renderSquad('tune');
+
+      /* 6. Lunar Tunes Web Audio Retro-Synth Sequencer */
+      const synthTracks = [
+        { title: 'Space Jam', artist: "Quad City DJ's (Synth Remix)", bpm: 128, duration: 32, notes: [220, 261.63, 329.63, 392, 440, 392, 329.63, 293.66] },
+        { title: 'Fly Like an Eagle', artist: 'Seal (Cosmic Arp)', bpm: 104, duration: 36, notes: [196, 246.94, 293.66, 392, 329.63, 293.66, 246.94, 220] },
+        { title: "Hit 'Em High", artist: "Monstars Anthem (8-Bit)", bpm: 136, duration: 30, notes: [164.81, 196, 220, 246.94, 329.63, 246.94, 220, 196] },
+        { title: 'I Believe I Can Fly', artist: 'Arena Synth Tribute', bpm: 92, duration: 40, notes: [261.63, 329.63, 392, 523.25, 440, 392, 329.63, 293.66] }
+      ];
+
+      let audioCtx = null;
+      let stepTimer = null;
+      let uiTimer = null;
+      let currentTrack = 0;
+      let noteStep = 0;
+      let isPlaying = false;
+      let elapsed = 0;
+
+      const npTitle = document.getElementById('npTitle');
+      const npArtist = document.getElementById('npArtist');
+      const timeCurrent = document.getElementById('timeCurrent');
+      const timeTotal = document.getElementById('timeTotal');
+      const progressFill = document.getElementById('progressFill');
+      const vinylDisc = document.getElementById('vinylDisc');
+      const eqBars = document.getElementById('eqBars');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const tracklistEl = document.getElementById('tracklist');
+
+      function fmt(sec) {
+        const s = Math.floor(sec);
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function ensureAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playSynthStep() {
+        const ctxAudio = ensureAudio();
+        if (!ctxAudio) return;
+        const track = synthTracks[currentTrack];
+        const freq = track.notes[noteStep % track.notes.length];
+        const now = ctxAudio.currentTime;
+
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = noteStep % 2 === 0 ? 'sawtooth' : 'square';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+        noteStep += 1;
+      }
+
+      function renderTracklist() {
+        tracklistEl.innerHTML = synthTracks.map((t, i) => `
+          <li class="track-item ${i === currentTrack ? 'active' : ''}" data-idx="${i}">
+            <div>
+              <div class="t-title">${t.title}</div>
+              <div class="t-artist">${t.artist}</div>
+            </div>
+            <span class="t-dur">${fmt(t.duration)}</span>
+          </li>
+        `).join('');
+        tracklistEl.querySelectorAll('.track-item').forEach(el => {
+          el.addEventListener('click', () => loadTrack(Number(el.dataset.idx), true));
+        });
+      }
+
+      function updateTrackUI() {
+        const t = synthTracks[currentTrack];
+        npTitle.textContent = t.title;
+        npArtist.textContent = t.artist;
+        timeCurrent.textContent = fmt(elapsed);
+        timeTotal.textContent = fmt(t.duration);
+        progressFill.style.width = `${Math.min(100, (elapsed / t.duration) * 100)}%`;
+      }
+
+      function stopLoops() {
+        clearInterval(stepTimer);
+        clearInterval(uiTimer);
+        stepTimer = null;
+        uiTimer = null;
+      }
+
+      function startLoops() {
+        stopLoops();
+        const stepMs = Math.round((60 / synthTracks[currentTrack].bpm / 2) * 1000);
+        playSynthStep();
+        stepTimer = setInterval(playSynthStep, stepMs);
+        uiTimer = setInterval(() => {
+          elapsed += 0.25;
+          if (elapsed >= synthTracks[currentTrack].duration) {
+            loadTrack(currentTrack + 1, true);
+            return;
+          }
+          updateTrackUI();
+        }, 250);
+      }
+
+      function setPlayingState(nextPlay) {
+        isPlaying = nextPlay;
+        playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+        vinylDisc.classList.toggle('playing', isPlaying);
+        eqBars.classList.toggle('playing', isPlaying);
+        if (isPlaying) {
+          ensureAudio();
+          startLoops();
+        } else {
+          stopLoops();
+        }
+      }
+
+      function loadTrack(idx, autoPlay) {
+        currentTrack = (idx + synthTracks.length) % synthTracks.length;
+        elapsed = 0;
+        noteStep = 0;
+        updateTrackUI();
+        renderTracklist();
+        if (autoPlay) setPlayingState(true);
+        else if (isPlaying) startLoops();
+      }
+
+      playPauseBtn.addEventListener('click', () => setPlayingState(!isPlaying));
+      document.getElementById('prevBtn').addEventListener('click', () => loadTrack(currentTrack - 1, isPlaying));
+      document.getElementById('nextBtn').addEventListener('click', () => loadTrack(currentTrack + 1, isPlaying));
+      document.getElementById('progressTrack').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        elapsed = ratio * synthTracks[currentTrack].duration;
+        updateTrackUI();
+      });
+
+      loadTrack(0, false);
+
+      /* 7. 3-Question Quiz (All 3 Visible & Interactive) */
+      const quizData = [
+        { q: '1. Final seconds on the cosmic clock. What’s your play?', opts: ['Stretch arm for the slam', 'Pull a toon gadget', 'Fadeaway jumper'] },
+        { q: '2. Pick your pre-game hype fuel:', opts: ['Secret Stuff bottle', 'Quad City DJs bass', 'Pure courtside focus'] },
+        { q: '3. How do you answer Monstars trash talk?', opts: ['Posterize them', 'Outsmart with comedy', 'Ice-cold scoreboard'] }
+      ];
+      const quizAnswers = [null, null, null];
+      const quizBody = document.getElementById('quizBody');
+
+      function renderQuiz() {
+        const answeredCount = quizAnswers.filter(v => v !== null).length;
+        let rankHtml = '';
+        if (answeredCount === quizData.length) {
+          const total = quizAnswers.reduce((a, b) => a + b, 0);
+          const rank = total >= 5 ? '🏆 Tune Squad Captain' : total >= 2 ? '⚡ Chaos Point Guard' : '🏀 Cosmic All-Star';
+          rankHtml = `<div class="quiz-rank-banner"><strong>Drafted: ${rank}</strong><div style="font-size:0.9rem;color:#e2e8f0;margin-top:0.25rem;">You’re cleared for tip-off on Planet B-Ball!</div></div>`;
+        }
+
+        quizBody.innerHTML = quizData.map((item, qIdx) => `
+          <div class="quiz-block">
+            <div class="quiz-q">${item.q}</div>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => `
+                <button class="quiz-opt ${quizAnswers[qIdx] === oIdx ? 'selected' : ''}" type="button" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('') + rankHtml;
+
+        quizBody.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            quizAnswers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+            renderQuiz();
+          });
+        });
+      }
+      renderQuiz();
+
+      /* 8. Slam-o-Meter */
+      let hype = 12;
+      const hypeCount = document.getElementById('hypeCount');
+      const hypeFill = document.getElementById('hypeFill');
+      const hypeStatus = document.getElementById('hypeStatus');
+      const hypeBtn = document.getElementById('hypeBtn');
+
+      function updateHypeUI() {
+        hypeCount.textContent = String(hype);
+        hypeFill.style.width = `${Math.min(100, hype)}%`;
+        if (hype >= 100) hypeStatus.textContent = '🚀 MAXIMUM SLAM JAM!';
+        else if (hype >= 65) hypeStatus.textContent = '⚡ Courtside chaos!';
+        else if (hype >= 35) hypeStatus.textContent = '🏀 Crowd chanting TUNE SQUAD!';
+        else hypeStatus.textContent = 'Warming up in the tunnel...';
+      }
+
+      hypeBtn.addEventListener('click', (e) => {
+        hype = Math.min(100, hype + 4);
+        updateHypeUI();
+        const colors = ['#ff6b00', '#38bdf8', '#a855f7', '#a3e635'];
+        for (let i = 0; i < 10; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'spark';
+          sp.style.left = `${e.clientX}px`;
+          sp.style.top = `${e.clientY}px`;
+          sp.style.background = colors[i % colors.length];
+          const ang = (Math.PI * 2 * i) / 10;
+          sp.style.setProperty('--dx', `${Math.cos(ang) * 55}px`);
+          sp.style.setProperty('--dy', `${Math.sin(ang) * 55}px`);
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 750);
+        }
+      });
+      updateHypeUI();
+    })();
+  </script>
+</body>
+</html>
